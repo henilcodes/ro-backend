@@ -11,8 +11,6 @@ class LoginPage extends PagesLogin
         parent::mount();
 
         $this->form->fill([
-            'email' => 'henilcode@gmail.com',
-            'password' => 'password',
             'remember'=>true,
         ]);
     }

@@ -17,8 +17,8 @@ class UserForm
                 Section::make('User Details')->schema([
                     TextInput::make('name')->required(),
                     TextInput::make('email')->label('Email address')->email()->required(),
-                    Select::make('role')->label('Role')->options(hcGetLang('role'))->searchable()->preload()->required()->default('user')->disabled(fn($record): bool => $record->id === hcAuthUser()->id)->native(false),
-                    ToggleButtons::make('status')->label('Active')->boolean()->inline()->default(true)->disabled(fn($record): bool => $record->id === hcAuthUser()->id),
+                    Select::make('role')->label('Role')->options(hcGetLang('role'))->searchable()->preload()->required()->default('user')->disabled(fn($record): bool => $record !== null && $record->id === hcAuthUser()?->id)->native(false),
+                    ToggleButtons::make('status')->label('Active')->boolean()->inline()->default(true)->disabled(fn($record): bool => $record !== null && $record->id === hcAuthUser()?->id),
                     TextInput::make('password')->password()->required(fn(string $operation) => $operation === 'create')->maxLength(255)->dehydrated(fn($state) => filled($state)),
                 ])->columns(4)->columnSpanFull(),
             ]);
